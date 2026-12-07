@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Product Search</title>
+</head>
+<body>
+  <h1>Product Search</h1>
+  <input type="text" id="search" placeholder="Search products">
+  <ul id="list"></ul>
+
+  <script>
+    var products = [
+      "Laptop", "Keyboard", "Mouse", "Monitor", "Headphones",
+      "Webcam", "Microphone", "USB Cable", "Desk Lamp", "Backpack"
+    ];
+
+    var input = document.getElementById("search");
+    var list = document.getElementById("list");
+
+    function show() {
+      var text = input.value.toLowerCase();
+      list.innerHTML = "";
+      for (var i = 0; i < products.length; i++) {
+        if (products[i].toLowerCase().includes(text)) {
+          var li = document.createElement("li");
+          li.textContent = products[i];
+          list.appendChild(li);
+        }
+      }
+    }
+
+    input.addEventListener("input", show);
+    show();
+  </script>
+</body>
+</html>
