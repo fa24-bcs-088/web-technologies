@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "name": "Classic White Shirt",
+    "price": 4500,
+    "image": "https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "A crisp cotton shirt with a regular fit and button-down collar. Easy to wear to the office or for a weekend out. Machine washable.",
+    "sizes": [
+      {
+        "label": "S",
+        "dimensions": "Chest 38 in · Length 28 in · Sleeve 24 in"
+      },
+      {
+        "label": "M",
+        "dimensions": "Chest 40 in · Length 29 in · Sleeve 25 in"
+      },
+      {
+        "label": "L",
+        "dimensions": "Chest 42 in · Length 30 in · Sleeve 25.5 in"
+      },
+      {
+        "label": "XL",
+        "dimensions": "Chest 44 in · Length 31 in · Sleeve 26 in"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Slim Fit Chinos",
+    "price": 5200,
+    "image": "https://images.unsplash.com/photo-1666358776109-d71f69a08ce2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "Soft stretch chinos with a slim cut. Smart enough for work and comfortable for the weekend.",
+    "sizes": [
+      {
+        "label": "30",
+        "dimensions": "Waist 30 in · Hip 38 in · Inseam 31 in"
+      },
+      {
+        "label": "32",
+        "dimensions": "Waist 32 in · Hip 40 in · Inseam 31 in"
+      },
+      {
+        "label": "34",
+        "dimensions": "Waist 34 in · Hip 42 in · Inseam 32 in"
+      },
+      {
+        "label": "36",
+        "dimensions": "Waist 36 in · Hip 44 in · Inseam 32 in"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Leather Loafers",
+    "price": 8900,
+    "image": "https://images.unsplash.com/photo-1675947258177-aa8120ddefa3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "Hand-finished leather loafers with a cushioned sole for all-day comfort.",
+    "sizes": [
+      {
+        "label": "EU 41",
+        "dimensions": "Foot length 26.0 cm"
+      },
+      {
+        "label": "EU 42",
+        "dimensions": "Foot length 26.7 cm"
+      },
+      {
+        "label": "EU 43",
+        "dimensions": "Foot length 27.3 cm"
+      },
+      {
+        "label": "EU 44",
+        "dimensions": "Foot length 28.0 cm"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Denim Jacket",
+    "price": 9500,
+    "image": "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "A classic mid-wash denim jacket with a corduroy collar. Layer it over anything.",
+    "sizes": [
+      {
+        "label": "S",
+        "dimensions": "Chest 40 in · Length 25 in · Sleeve 24 in"
+      },
+      {
+        "label": "M",
+        "dimensions": "Chest 42 in · Length 26 in · Sleeve 25 in"
+      },
+      {
+        "label": "L",
+        "dimensions": "Chest 44 in · Length 27 in · Sleeve 25.5 in"
+      },
+      {
+        "label": "XL",
+        "dimensions": "Chest 46 in · Length 28 in · Sleeve 26 in"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Printed Kurta",
+    "price": 3800,
+    "image": "https://plus.unsplash.com/premium_photo-1691030254926-b000af5937b3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "A light cotton kurta with a subtle print, perfect for festive days and everyday wear.",
+    "sizes": [
+      {
+        "label": "S",
+        "dimensions": "Chest 38 in · Length 38 in · Sleeve 24 in"
+      },
+      {
+        "label": "M",
+        "dimensions": "Chest 40 in · Length 39 in · Sleeve 25 in"
+      },
+      {
+        "label": "L",
+        "dimensions": "Chest 42 in · Length 40 in · Sleeve 25.5 in"
+      },
+      {
+        "label": "XL",
+        "dimensions": "Chest 44 in · Length 41 in · Sleeve 26 in"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Casual Sneakers",
+    "price": 6700,
+    "image": "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "Lightweight everyday sneakers with a flexible sole and breathable upper.",
+    "sizes": [
+      {
+        "label": "EU 41",
+        "dimensions": "Foot length 26.0 cm"
+      },
+      {
+        "label": "EU 42",
+        "dimensions": "Foot length 26.7 cm"
+      },
+      {
+        "label": "EU 43",
+        "dimensions": "Foot length 27.3 cm"
+      },
+      {
+        "label": "EU 44",
+        "dimensions": "Foot length 28.0 cm"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Wool Sweater",
+    "price": 7300,
+    "image": "https://images.unsplash.com/photo-1773747310662-e7cc9e681226?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "A warm wool-blend sweater with a relaxed fit. Ideal for cold evenings.",
+    "sizes": [
+      {
+        "label": "S",
+        "dimensions": "Chest 40 in · Length 26 in"
+      },
+      {
+        "label": "M",
+        "dimensions": "Chest 42 in · Length 27 in"
+      },
+      {
+        "label": "L",
+        "dimensions": "Chest 44 in · Length 28 in"
+      },
+      {
+        "label": "XL",
+        "dimensions": "Chest 46 in · Length 29 in"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Leather Belt",
+    "price": 2400,
+    "image": "https://plus.unsplash.com/premium_photo-1726769202190-ad2a3f2f360b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "A full-grain leather belt with a brushed metal buckle.",
+    "sizes": [
+      {
+        "label": "32",
+        "dimensions": "Length 40 in · Width 1.5 in"
+      },
+      {
+        "label": "34",
+        "dimensions": "Length 42 in · Width 1.5 in"
+      },
+      {
+        "label": "36",
+        "dimensions": "Length 44 in · Width 1.5 in"
+      },
+      {
+        "label": "38",
+        "dimensions": "Length 46 in · Width 1.5 in"
+      }
+    ]
+  }
+]
