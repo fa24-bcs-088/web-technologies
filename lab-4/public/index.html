@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; color: #1d2b24; background: #fff; }
+    h1 { border-bottom: 3px solid #1f6f50; padding-bottom: .4rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #d5ded9; }
+    small { display: block; color: #5b6b63; }
+    .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <p id="status" role="status">Loading products…</p>
+  <ul id="list"></ul>
+
+  <script>
+    async function loadProducts() {
+      const status = document.getElementById('status');
+      try {
+        const res = await fetch('/api/products');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const products = await res.json();
+
+        for (const p of products) {
+          const li = document.createElement('li');
+          const info = document.createElement('div');
+          const category = document.createElement('small');
+          const price = document.createElement('span');
+          info.textContent = p.name;
+          category.textContent = p.category;
+          price.className = 'price';
+          price.textContent = `Rs ${p.price.toLocaleString('en-PK')}`;
+          info.appendChild(category);
+          li.append(info, price);
+          document.getElementById('list').appendChild(li);
+        }
+        status.textContent = `${products.length} products loaded`;
+      } catch (err) {
+        status.textContent = `Could not load products (${err.message}). Is the server running?`;
+      }
+    }
+    loadProducts();
+  </script>
+</body>
+</html>
