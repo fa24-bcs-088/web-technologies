@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+
+    <main class="container mt-4 mb-4">
+      <h1 class="mb-4">Your Cart</h1>
+
+      <% if (items.length === 0) { %>
+        <div class="text-center my-5">
+          <p class="lead">Your cart is empty</p>
+          <a href="/" class="btn btn-dark">Continue shopping</a>
+        </div>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Line total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% items.forEach(function (item) { %>
+                <tr>
+                  <td>
+                    <img src="<%= item.product.image || '/images/placeholder.svg' %>" alt="<%= item.product.name %>" class="cart-thumb rounded me-2" />
+                    <a href="/products/<%= item.product._id %>" class="text-dark"><%= item.product.name %></a>
+                  </td>
+                  <td><%= formatPrice(item.product.price) %></td>
+                  <td><%= item.qty %></td>
+                  <td><%= formatPrice(item.lineTotal) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row justify-content-end">
+          <div class="col-12 col-md-5">
+            <table class="table">
+              <tr><td>Subtotal</td><td class="text-end"><%= formatPrice(subtotal) %></td></tr>
+              <tr>
+                <td>Shipping</td>
+                <td class="text-end"><%= shipping === 0 ? "Free" : formatPrice(shipping) %></td>
+              </tr>
+              <tr class="fw-bold fs-5"><td>Grand total</td><td class="text-end"><%= formatPrice(grandTotal) %></td></tr>
+            </table>
+            <% if (shipping > 0) { %>
+              <p class="text-muted">Add <%= formatPrice(remaining) %> more for free shipping</p>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="text-end mt-3">
+          <a href="/" class="btn btn-outline-dark">Continue Shopping</a>
+        </div>
+      <% } %>
+    </main>
+
+<%- include('partials/footer') %>

@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
-const { Q } = require("../config/constants");
+const { Q, T, SHIPPING_FEE } = require("../config/constants");
 
 const router = express.Router();
 
@@ -20,6 +20,33 @@ function cartLimit(product) {
     message: `${product.name}: you can have at most ${limit} in your cart (${reason}).`,
   };
 }
+
+// GET /cart  -> show the cart
+router.get("/", async (req, res, next) => {
+  try {
+    const cart = req.session.cart || [];
+
+    // ONE database query for every product in the cart, using $in
+    const products = cart.length
+      ? await Product.find({ _id: { $in: cart.map((item) => item.productId) } })
+      : [];
+    const byId = new Map(products.map((p) => [String(p._id), p]));
+
+    // one row per cart line (map), then the totals (reduce)
+    const items = cart.map((item) => {
+      const product = byId.get(item.productId);
+      return { product, qty: item.qty, lineTotal: product.price * item.qty };
+    });
+    const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+    const shipping = items.length === 0 || subtotal >= T ? 0 : SHIPPING_FEE;
+    const grandTotal = subtotal + shipping;
+    const remaining = Math.max(0, T - subtotal); // how much more for free shipping
+
+    res.render("cart", { title: "Cart", items, subtotal, shipping, grandTotal, remaining, freeFrom: T });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // POST /cart/add/:id   (body: qty optional, returnTo optional)
 router.post("/add/:id", async (req, res, next) => {

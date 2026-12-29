@@ -25,3 +25,11 @@
 #products {
   scroll-margin-top: 130px;
 }
+/* ---- append this to the END of your public/style.css ---- */
+
+/* small product picture in the cart table */
+.cart-thumb {
+  width: 56px;
+  height: 70px;
+  object-fit: cover;
+}
