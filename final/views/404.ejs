@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+
+    <main class="container text-center my-5">
+      <h1 class="display-4 fw-bold"><%= locals.heading || "Page not found" %></h1>
+      <p class="lead mb-4"><%= locals.message || "Sorry, that page does not exist." %></p>
+      <a href="/" class="btn btn-dark">Back to shop</a>
+    </main>
+
+<%- include('partials/footer') %>

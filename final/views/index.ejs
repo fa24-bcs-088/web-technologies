@@ -15,7 +15,15 @@
 
     <main class="container mt-4">
       <h2 class="mb-4" id="products">Featured Products</h2>
-      <p>Products will appear here (Task 3).</p>
+      <% if (products.length === 0) { %>
+        <p class="text-center my-5">No products available</p>
+      <% } else { %>
+        <div id="product-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mb-4">
+          <% products.forEach(function (p) { %>
+            <%- include('partials/product-card', { p: p }) %>
+          <% }) %>
+        </div>
+      <% } %>
     </main>
 
 <%- include('partials/footer') %>
