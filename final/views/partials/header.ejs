@@ -29,3 +29,18 @@
         </div>
       </nav>
     </header>
+
+    <%# flash messages (shown once, then gone) %>
+    <% const messages = locals.flash || { success: [], error: [] }; %>
+    <% if (messages.success.length || messages.error.length) { %>
+      <div class="flash-wrap">
+        <div class="container pt-3">
+          <% messages.success.forEach(function (m) { %>
+            <div class="alert alert-success mb-2"><%= m %></div>
+          <% }) %>
+          <% messages.error.forEach(function (m) { %>
+            <div class="alert alert-danger mb-2"><%= m %></div>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>

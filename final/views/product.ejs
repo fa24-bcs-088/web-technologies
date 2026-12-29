@@ -18,6 +18,16 @@
           </p>
           <p><%= product.description %></p>
 
+          <form action="/cart/add/<%= product._id %>" method="POST" class="mb-3">
+            <input type="hidden" name="returnTo" value="/products/<%= product._id %>" />
+            <div class="mb-3" style="max-width: 120px">
+              <label for="qty" class="form-label">Quantity</label>
+              <input type="number" id="qty" name="qty" class="form-control" value="1" min="1" />
+              <div class="form-text">Max <%= Math.min(maxQty, product.stock) %> per cart</div>
+            </div>
+            <button type="submit" class="btn btn-dark btn-lg">Add to Cart</button>
+          </form>
+
           <a href="/" class="btn btn-outline-dark">Back to shop</a>
         </div>
       </div>

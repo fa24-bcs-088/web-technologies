@@ -12,3 +12,16 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
+/* ---- append this to the END of your public/style.css ---- */
+
+/* flash messages stay visible just under the sticky navbar */
+.flash-wrap {
+  position: sticky;
+  top: 56px;
+  z-index: 1020;
+}
+
+/* keep the "Featured Products" heading clear of the sticky bars when we jump to #products */
+#products {
+  scroll-margin-top: 130px;
+}
