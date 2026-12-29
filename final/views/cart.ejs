@@ -17,6 +17,7 @@
                 <th>Price</th>
                 <th>Quantity</th>
                 <th>Line total</th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
@@ -27,8 +28,18 @@
                     <a href="/products/<%= item.product._id %>" class="text-dark"><%= item.product.name %></a>
                   </td>
                   <td><%= formatPrice(item.product.price) %></td>
-                  <td><%= item.qty %></td>
+                  <td>
+                    <form action="/cart/update/<%= item.product._id %>" method="POST" class="d-flex gap-2">
+                      <input type="number" name="qty" value="<%= item.qty %>" class="form-control" style="max-width: 90px" aria-label="Quantity" />
+                      <button type="submit" class="btn btn-outline-dark btn-sm">Update</button>
+                    </form>
+                  </td>
                   <td><%= formatPrice(item.lineTotal) %></td>
+                  <td>
+                    <form action="/cart/remove/<%= item.product._id %>" method="POST">
+                      <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                    </form>
+                  </td>
                 </tr>
               <% }) %>
             </tbody>
@@ -51,8 +62,11 @@
           </div>
         </div>
 
-        <div class="text-end mt-3">
+        <div class="d-flex justify-content-end gap-2 mt-3">
           <a href="/" class="btn btn-outline-dark">Continue Shopping</a>
+          <form action="/cart/clear" method="POST">
+            <button type="submit" class="btn btn-dark">Clear cart</button>
+          </form>
         </div>
       <% } %>
     </main>
